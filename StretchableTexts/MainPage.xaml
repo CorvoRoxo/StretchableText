@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    
+    xmlns:local="clr-namespace:StretchableTexts"
+    
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="StretchableTexts.MainPage">
+    <Grid
+        RowDefinitions="1*, Auto, Auto"
+        RowSpacing="10">
+        <Label
+            Text="{Binding Source={x:Reference LabelTextEditor}, Path=Text}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            AnchorX="{Binding Source={x:Reference TextAnchorXSlider}, Path=Value}"
+            AnchorY="{Binding Source={x:Reference TextAnchorYSlider}, Path=Value}"
+            ScaleY="{Binding Source={x:Reference TextScaleYSlider}, Path=Value}"
+            ScaleX="{Binding Source={x:Reference TextScaleXSlider}, Path=Value}"
+            RotationX="{Binding Source={x:Reference TextRotationXSlider}, Path=Value}"
+            RotationY="{Binding Source={x:Reference TextRotationYSlider}, Path=Value}"
+            Rotation="{Binding Source={x:Reference TextRotationSlider}, Path=Value}" />
+        <Label
+            Text="Controls"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            Grid.Row="1" />
+        <ScrollView
+            Grid.Row="2"
+            MaximumHeightRequest="145"
+            Margin="25, 0">
+            <VerticalStackLayout>
+                <Grid
+                    ColumnDefinitions="Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="Label Text "
+                        VerticalOptions="Center" />
+                    <Editor
+                        x:Name="LabelTextEditor"
+                        Text="NOBODY CARES"
+                        Grid.Column="1" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="AnchorX"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextAnchorXSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextAnchorXSlider"
+                        Minimum="-10"
+                        Maximum="10"
+                        Value="1"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="AnchorY"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextAnchorYSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextAnchorYSlider"
+                        Minimum="-10"
+                        Maximum="10"
+                        Value="1"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="ScaleY"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextScaleYSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextScaleYSlider"
+                        Minimum="-100"
+                        Maximum="100"
+                        Value="1"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="ScaleX"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextScaleXSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextScaleXSlider"
+                        Minimum="-100"
+                        Maximum="100"
+                        Value="0"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="RotationX"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextRotationXSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextRotationXSlider"
+                        Minimum="-360"
+                        Maximum="360"
+                        Value="0"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="RotationY"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextRotationYSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextRotationYSlider"
+                        Minimum="-360"
+                        Maximum="360"
+                        Value="0"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+                <Grid
+                    ColumnDefinitions="Auto, Auto, 1*"
+                    ColumnSpacing="2">
+                    <Label
+                        Text="Rotation"
+                        VerticalOptions="Center" />
+                    <Editor
+                        BindingContext="{x:Reference TextRotationSlider}"
+                        Text="{Binding Value, Mode=TwoWay}"
+                        Keyboard="Numeric"
+                        HorizontalOptions="Start"
+                        Grid.Column="1" />
+                    <Slider
+                        x:Name="TextRotationSlider"
+                        Minimum="-360"
+                        Maximum="360"
+                        Value="0"
+                        HorizontalOptions="Fill"
+                        Margin="25, 0"
+                        Grid.Column="2" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
